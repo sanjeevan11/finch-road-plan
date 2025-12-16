@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finch Road Expansion | v9 Complete Blueprint</title>
+    
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. FontAwesome Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- 3. Marked.js for AI Text -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- 4. Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- SAFETY CSS: Ensures page is never blank --- */
+        body { 
+            background-color: #0f172a; /* Dark Slate Blue */
+            color: #e2e8f0;            /* Light Grey Text */
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        h1, h2, h3, .tech-font { font-family: 'Chakra Petch', sans-serif; }
+
+        /* Glass Panel Styling */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* View Switching Logic */
+        .view-section {
+            display: none; /* Hidden by default */
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .view-section.active {
+            display: block; /* Visible when active */
+            opacity: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Interactive Hover Effects */
+        .service-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); border-color: #06b6d4; }
+
+        /* Loading Animation */
+        .dot-flashing {
+            position: relative; width: 10px; height: 10px; border-radius: 5px;
+            background-color: #22d3ee; animation: dot 1s infinite linear alternate; animation-delay: 0.5s;
+        }
+        .dot-flashing::before, .dot-flashing::after {
+            content: ""; display: inline-block; position: absolute; top: 0;
+            width: 10px; height: 10px; border-radius: 5px; background-color: #22d3ee;
+            animation: dot 1s infinite alternate;
+        }
+        .dot-flashing::before { left: -15px; animation-delay: 0s; }
+        .dot-flashing::after { left: 15px; animation-delay: 1s; }
+        @keyframes dot { 0% { background-color: #22d3ee; } 50%, 100% { background-color: #ecfeff; } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-900">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 glass border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="location.reload()">
+                <div class="bg-cyan-600 w-10 h-10 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-500/30">
+                    <i class="fa-solid fa-layer-group text-white text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-xl tracking-wide text-white tech-font uppercase">Finch Hub</span>
+                    <span class="text-xs text-cyan-400 block tracking-widest uppercase font-semibold">Expansion v9.0</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-1 bg-slate-800/50 p-1 rounded-lg border border-slate-700">
+                <button onclick="switchTab('strategy')" id="btn-strategy" class="px-4 py-2 rounded-md text-sm font-bold text-white bg-cyan-600 shadow-md transition-all">STRATEGY</button>
+                <button onclick="switchTab('revenue')" id="btn-revenue" class="px-4 py-2 rounded-md text-sm font-bold text-slate-400 hover:text-white transition-all">REVENUE</button>
+                <button onclick="switchTab('funding')" id="btn-funding" class="px-4 py-2 rounded-md text-sm font-bold text-slate-400 hover:text-white transition-all">FUNDING</button>
+                <button onclick="switchTab('pitch')" id="btn-pitch" class="px-4 py-2 rounded-md text-sm font-bold text-slate-400 hover:text-white transition-all"><i class="fa-solid fa-presentation-screen mr-2"></i>PITCH</button>
+                <button onclick="switchTab('ai')" id="btn-ai" class="px-4 py-2 rounded-md text-sm font-bold text-slate-400 hover:text-white transition-all"><i class="fa-solid fa-robot mr-2"></i>ADVISOR</button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleSettings()" class="text-slate-400 hover:text-white p-2 transition" title="API Settings">
+                    <i class="fa-solid fa-gear text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
+
+        <!-- TAB 1: STRATEGY OVERVIEW -->
+        <section id="strategy" class="view-section active space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6 pb-6 border-b border-slate-800">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 tech-font uppercase tracking-tight">The "Everything" Store</h1>
+                    <p class="text-slate-400 text-lg">Post Office does Mail. Tesco does Groceries. <span class="text-cyan-400 font-bold border-b-2 border-cyan-500">We do the rest.</span></p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="bg-slate-800 px-5 py-3 rounded-xl border border-slate-700 text-center">
+                        <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Services</div>
+                        <div class="text-2xl font-bold text-white tech-font">10</div>
+                    </div>
+                    <div class="bg-slate-800 px-5 py-3 rounded-xl border border-slate-700 text-center">
+                        <div class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Target Net</div>
+                        <div class="text-2xl font-bold text-green-400 tech-font">£550+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Unit Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Unit 1: Food (Smaller Column) -->
+                <div class="lg:col-span-4 glass rounded-2xl overflow-hidden border-t-4 border-orange-500 flex flex-col">
+                    <div class="p-6 bg-slate-800/60 h-full">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="bg-orange-500/20 w-10 h-10 rounded-lg flex items-center justify-center text-orange-400">
+                                <i class="fa-solid fa-burger text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-bold text-white tech-font">UNIT 1: FUEL</h2>
+                                <p class="text-xs text-slate-400">Zero Waste Food</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="service-card bg-slate-800 p-4 rounded-xl border border-slate-700">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-white text-sm">Gourmet Paninis</span>
+                                    <span class="text-green-400 text-xs font-bold bg-green-900/30 px-2 py-1 rounded">70% GP</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Frozen-to-Oven. No Chefs required.</p>
+                            </div>
+                            <div class="service-card bg-slate-800 p-4 rounded-xl border border-slate-700">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-white text-sm">Waffles & Shakes</span>
+                                    <span class="text-green-400 text-xs font-bold bg-green-900/30 px-2 py-1 rounded">80% GP</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Captures the 3pm School Rush.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unit 2: The Mega Lab (Larger Column) -->
+                <div class="lg:col-span-8 glass rounded-2xl overflow-hidden border-t-4 border-cyan-500 flex flex-col relative">
+                    <!-- Background Icon -->
+                    <div class="absolute -right-6 -top-6 text-slate-800 opacity-20"><i class="fa-solid fa-cogs text-9xl"></i></div>
+                    
+                    <div class="p-6 bg-slate-800/60 h-full relative z-10">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="bg-cyan-500/20 w-10 h-10 rounded-lg flex items-center justify-center text-cyan-400">
+                                <i class="fa-solid fa-microchip text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-bold text-white tech-font">UNIT 2: THE LAB</h2>
+                                <p class="text-xs text-slate-400">10 Revenue Streams in 1 Shop</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Repair Column -->
+                            <div class="space-y-2">
+                                <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">REPAIR</h3>
+                                <div class="service-card bg-slate-800 p-3 rounded-lg border border-slate-700 group cursor-pointer hover:bg-slate-700">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-mobile-screen text-blue-400 mr-2"></i>Tech Bench</div>
+                                    <p class="text-[10px] text-slate-400">Screens & Ports</p>
+                                </div>
+                                <div class="service-card bg-slate-800 p-3 rounded-lg border border-slate-700 group cursor-pointer hover:bg-slate-700">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-bolt text-purple-400 mr-2"></i>Vape Mod Lab</div>
+                                    <p class="text-[10px] text-slate-400">Coils & Repairs</p>
+                                </div>
+                                <div class="service-card bg-slate-800 p-3 rounded-lg border border-slate-700 group cursor-pointer hover:bg-slate-700">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-shoe-prints text-orange-400 mr-2"></i>Sneaker Spa</div>
+                                    <p class="text-[10px] text-slate-400">Cleaning Drop-off</p>
+                                </div>
+                            </div>
+
+                            <!-- Utility Column -->
+                            <div class="space-y-2">
+                                <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">UTILITY</h3>
+                                <div class="service-card bg-slate-800 p-3 rounded-lg border border-slate-700 group cursor-pointer hover:bg-slate-700">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-key text-yellow-400 mr-2"></i>Key Cutting</div>
+                                    <p class="text-[10px] text-slate-400">House Keys</p>
+                                </div>
+                                <div class="service-card bg-slate-800 p-3 rounded-lg border border-slate-700 group cursor-pointer hover:bg-slate-700">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-car text-red-400 mr-2"></i>Auto Keys</div>
+                                    <p class="text-[10px] text-slate-400">Fob Programming</p>
+                                </div>
+                                <div class="service-card bg-slate-800 p-3 rounded-lg border border-slate-700 group cursor-pointer hover:bg-slate-700">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-print text-cyan-400 mr-2"></i>Digital Bureau</div>
+                                    <p class="text-[10px] text-slate-400">Print/Scan/Copy/ID Photo</p>
+                                </div>
+                            </div>
+
+                            <!-- Traffic Column -->
+                            <div class="space-y-2">
+                                <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">TRAFFIC</h3>
+                                <div class="service-card bg-blue-900/20 p-3 rounded-lg border border-blue-500/30 group cursor-pointer hover:bg-blue-900/40">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-box text-blue-400 mr-2"></i>Parcel Wall</div>
+                                    <p class="text-[10px] text-blue-200">Evri + DPD + Amazon</p>
+                                </div>
+                                <div class="service-card bg-pink-900/20 p-3 rounded-lg border border-pink-500/30 group cursor-pointer hover:bg-pink-900/40">
+                                    <div class="flex items-center text-sm font-bold text-white mb-1"><i class="fa-solid fa-gift text-pink-400 mr-2"></i>Personalized</div>
+                                    <p class="text-[10px] text-pink-200">Instant Mugs/Tees</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: REVENUE FLOW -->
+        <section id="revenue" class="view-section space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-white tech-font mb-4">The "Vinted" Economy Loop</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">How one customer uses 4 services in 10 minutes, generating multiple transactions.</p>
+            </div>
+
+            <!-- Flowchart -->
+            <div class="max-w-4xl mx-auto glass p-8 rounded-2xl border-l-4 border-green-500">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    
+                    <!-- Node 1 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-shirt text-2xl text-slate-400"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-sm">1. Sale Made</h4>
+                        <p class="text-xs text-slate-500">Customer sells on Vinted</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right text-slate-600 hidden md:block"></i>
+                    
+                    <!-- Node 2 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-cyan-900/20 border-2 border-cyan-500 flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(6,182,212,0.3)] animate-pulse">
+                            <i class="fa-solid fa-print text-2xl text-cyan-400"></i>
+                        </div>
+                        <h4 class="font-bold text-cyan-400 text-sm">2. Print Label</h4>
+                        <p class="text-xs text-cyan-200 bg-cyan-900/50 px-2 py-1 rounded mt-1">£1.00 Revenue</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right text-slate-600 hidden md:block"></i>
+
+                    <!-- Node 3 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-blue-900/20 border-2 border-blue-500 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-box text-2xl text-blue-400"></i>
+                        </div>
+                        <h4 class="font-bold text-blue-400 text-sm">3. Drop Parcel</h4>
+                        <p class="text-xs text-blue-200 mt-1">Uses your Evri Point</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right text-slate-600 hidden md:block"></i>
+
+                    <!-- Node 4 -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-orange-900/20 border-2 border-orange-500 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-stroopwafel text-2xl text-orange-400"></i>
+                        </div>
+                        <h4 class="font-bold text-orange-400 text-sm">4. The Reward</h4>
+                        <p class="text-xs text-orange-200 bg-orange-900/50 px-2 py-1 rounded mt-1">£5.00 Revenue</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: FUNDING (NEW) -->
+        <section id="funding" class="view-section space-y-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-white tech-font">Funding Your Empire</h2>
+                <p class="text-slate-400">UK Government-Backed Schemes & Asset Finance Strategy.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Start Up Loan -->
+                <div class="glass p-8 rounded-2xl border-t-4 border-purple-500">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-sterling-sign text-purple-400 mr-2"></i>Government Start Up Loan</h3>
+                    <p class="text-sm text-slate-300 mb-6">Designed for new business units (even if you already own a shop). Unsecured personal loan for business purposes.</p>
+                    
+                    <div class="bg-purple-900/20 p-4 rounded-xl border border-purple-500/30 mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-slate-400 text-sm">Max Amount</span>
+                            <span class="text-white font-bold">£25,000</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-slate-400 text-sm">Interest Rate</span>
+                            <span class="text-purple-300 font-bold">Fixed 6% p.a.</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400 text-sm">Term</span>
+                            <span class="text-white font-bold">1 - 5 Years</span>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.startuploans.co.uk/" target="_blank" class="block w-full bg-purple-600 hover:bg-purple-500 text-white text-center py-3 rounded-lg font-bold transition">Apply via British Business Bank <i class="fa-solid fa-arrow-right ml-2"></i></a>
+                </div>
+
+                <!-- Asset Finance -->
+                <div class="glass p-8 rounded-2xl border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-file-invoice-dollar text-blue-400 mr-2"></i>Asset Finance (Leasing)</h3>
+                    <p class="text-sm text-slate-300 mb-6">Don't buy machines with cash. Lease them to keep your cash flow healthy.</p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <span class="text-slate-400 text-sm">Coffee Machine (£2k)</span>
+                            <span class="text-blue-400 font-bold text-sm">£25 / week</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <span class="text-slate-400 text-sm">Key Cutting Machine (£1.5k)</span>
+                            <span class="text-blue-400 font-bold text-sm">£15 / week</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+                            <span class="text-slate-400 text-sm">Printer/Copier (£2k)</span>
+                            <span class="text-blue-400 font-bold text-sm">£40 / month</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6 text-xs text-slate-500 text-center">
+                        *Tax Deductible Expenses. Improves Cash Flow.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: PITCH SLIDES (Now a Tab) -->
+        <section id="pitch" class="view-section h-[600px] flex flex-col justify-center">
+            <div class="max-w-5xl mx-auto w-full glass p-8 rounded-3xl border border-slate-700 relative overflow-hidden bg-slate-900/50">
+                
+                <!-- Slide Control -->
+                <div class="absolute top-4 right-4 flex space-x-2">
+                    <button onclick="changeSlide(-1)" class="w-10 h-10 rounded-full bg-slate-800 text-white hover:bg-slate-700 flex items-center justify-center transition"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button onclick="changeSlide(1)" class="w-10 h-10 rounded-full bg-slate-800 text-white hover:bg-slate-700 flex items-center justify-center transition"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <!-- Slide 1 -->
+                <div id="slide-1" class="pitch-content active text-center py-10">
+                    <div class="mb-6 inline-flex items-center bg-cyan-900/30 text-cyan-400 px-4 py-1.5 rounded-full text-xs font-bold tracking-[0.2em] border border-cyan-500/20 uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 mr-3 animate-pulse"></span> Expansion Strategy v9
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase tech-font">The Mega Hub.</h1>
+                    <p class="text-xl text-slate-400 font-light max-w-2xl mx-auto">We don't just sell products. We solve <span class="text-white font-bold">10 types of problem</span> for the community.</p>
+                </div>
+
+                <!-- Slide 2 -->
+                <div id="slide-2" class="pitch-content hidden py-4">
+                    <h2 class="text-3xl font-bold text-white mb-8 tech-font text-center">10 Revenue Streams</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-left">
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-box text-cyan-500 mb-2"></i><h3 class="font-bold text-white text-sm">Parcels</h3><p class="text-[10px] text-slate-500">Evri/DPD</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-bolt text-purple-500 mb-2"></i><h3 class="font-bold text-white text-sm">Vape Lab</h3><p class="text-[10px] text-slate-500">Repair</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-mobile-screen text-blue-500 mb-2"></i><h3 class="font-bold text-white text-sm">Tech Fix</h3><p class="text-[10px] text-slate-500">Screens</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-key text-yellow-500 mb-2"></i><h3 class="font-bold text-white text-sm">Security</h3><p class="text-[10px] text-slate-500">Keys</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-print text-green-500 mb-2"></i><h3 class="font-bold text-white text-sm">Bureau</h3><p class="text-[10px] text-slate-500">Print/Scan</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-gift text-pink-500 mb-2"></i><h3 class="font-bold text-white text-sm">Gifts</h3><p class="text-[10px] text-slate-500">Mugs</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-shoe-prints text-orange-500 mb-2"></i><h3 class="font-bold text-white text-sm">Sneakers</h3><p class="text-[10px] text-slate-500">Laundry</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-burger text-orange-500 mb-2"></i><h3 class="font-bold text-white text-sm">Food</h3><p class="text-[10px] text-slate-500">Paninis</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-stroopwafel text-orange-500 mb-2"></i><h3 class="font-bold text-white text-sm">Sweets</h3><p class="text-[10px] text-slate-500">Waffles</p></div>
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700"><i class="fa-solid fa-mug-hot text-white mb-2"></i><h3 class="font-bold text-white text-sm">Coffee</h3><p class="text-[10px] text-slate-500">Barista</p></div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div id="slide-3" class="pitch-content hidden text-center py-10">
+                    <h2 class="text-4xl font-bold text-white mb-10 tech-font">The Financials</h2>
+                    <div class="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
+                        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs mb-2">Setup Cost</p>
+                            <p class="text-5xl font-extrabold text-white">£7,500</p>
+                            <p class="text-xs text-blue-400 mt-2 font-bold">Leased Model</p>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs mb-2">Monthly Net</p>
+                            <p class="text-5xl font-extrabold text-green-500">£12,000</p>
+                            <p class="text-xs text-slate-400 mt-2">Projected</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 5: AI ADVISOR -->
+        <section id="ai" class="view-section h-[600px] flex flex-col">
+            <div class="glass flex-1 rounded-2xl p-1 flex flex-col overflow-hidden">
+                <!-- Chat Header -->
+                <div class="p-4 bg-slate-800/80 border-b border-slate-700 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-white text-sm">Finch Road Intelligence</h3>
+                        <p class="text-[10px] text-cyan-400 uppercase tracking-wider">v9.0 Connected</p>
+                    </div>
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                </div>
+
+                <!-- Chat Body -->
+                <div id="chat-box" class="flex-1 overflow-y-auto p-4 space-y-4 text-sm scroll-smooth">
+                    <!-- Welcome Message -->
+                    <div class="flex items-start">
+                        <div class="bg-blue-600/20 border border-blue-500/30 p-3 rounded-lg rounded-tl-none max-w-[85%] text-slate-300">
+                            <strong class="text-blue-400 block mb-1">System Ready</strong>
+                            I know the full plan: Unit 1 (Food) and Unit 2 (The Mega Hub).
+                            <br><br>
+                            Ask me things like:
+                            <ul class="list-disc ml-4 mt-2 space-y-1 text-xs">
+                                <li>"How do I apply for the Government Start Up Loan?"</li>
+                                <li>"What are the best selling waffle toppings?"</li>
+                                <li>"List wholesale suppliers for key blanks."</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="p-4 bg-slate-800/50 border-t border-slate-700 flex gap-2">
+                    <input type="text" id="ai-input" class="flex-1 bg-slate-900 border border-slate-600 text-white rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 transition placeholder-slate-500" placeholder="Ask your advisor..." onkeypress="handleEnter(event)">
+                    <button onclick="askGemini()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 rounded-lg font-bold transition shadow-lg"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/90 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl transform transition-all scale-100">
+            <h3 class="text-lg font-bold text-white mb-2">Connect AI</h3>
+            <p class="text-xs text-slate-400 mb-4">Paste your Google Gemini API Key here to enable the Advisor. It saves to your browser.</p>
+            
+            <input type="password" id="api-key-input" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white text-sm focus:border-cyan-500 focus:outline-none mb-4" placeholder="AIzaSy...">
+            
+            <div class="flex justify-end space-x-2">
+                <button onclick="toggleSettings()" class="px-4 py-2 text-xs font-bold text-slate-400 hover:text-white">Close</button>
+                <button onclick="saveApiKey()" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md">Save Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. Tab Switching Logic ---
+        function switchTab(id) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+                setTimeout(() => { if(!el.classList.contains('active')) el.style.display = 'none'; }, 300);
+            });
+            
+            // Reset Buttons
+            const buttons = ['strategy', 'revenue', 'funding', 'pitch', 'ai'];
+            buttons.forEach(btn => {
+                const el = document.getElementById('btn-' + btn);
+                if(el) {
+                    el.classList.remove('bg-cyan-600', 'text-white', 'shadow-md');
+                    el.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+
+            // Show Target
+            const target = document.getElementById(id);
+            target.style.display = 'block';
+            setTimeout(() => target.classList.add('active'), 10);
+
+            // Highlight Button
+            const activeBtn = document.getElementById('btn-' + id);
+            if(activeBtn) {
+                activeBtn.classList.remove('text-slate-400', 'hover:text-white');
+                activeBtn.classList.add('bg-cyan-600', 'text-white', 'shadow-md');
+            }
+        }
+
+        // --- 2. Pitch Slide Logic ---
+        let currentSlide = 1;
+        function changeSlide(dir) {
+            let next = currentSlide + dir;
+            if (next < 1) next = 1;
+            if (next > 3) next = 3;
+            currentSlide = next;
+            
+            // Hide all slides
+            document.querySelectorAll('.pitch-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('active');
+            });
+            
+            // Show current
+            const slide = document.getElementById('slide-' + currentSlide);
+            slide.classList.remove('hidden');
+            slide.classList.add('active');
+        }
+
+        // --- 3. Settings & API Logic ---
+        function toggleSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden');
+            const key = localStorage.getItem('gemini_api_key');
+            if (key && !modal.classList.contains('hidden')) {
+                document.getElementById('api-key-input').value = key;
+            }
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('api-key-input').value.trim();
+            if (key) {
+                localStorage.setItem('gemini_api_key', key);
+                toggleSettings();
+                alert("API Key Connected!");
+            }
+        }
+
+        // --- 4. Gemini AI Logic ---
+        async function askGemini() {
+            const input = document.getElementById('ai-input');
+            const q = input.value.trim();
+            
+            if (!q) return;
+            
+            const apiKey = localStorage.getItem('gemini_api_key');
+            if (!apiKey) {
+                alert("Please enter your Gemini API Key in Settings (Gear Icon) first.");
+                toggleSettings();
+                return;
+            }
+
+            const chatBox = document.getElementById('chat-box');
+            
+            // Add User Message
+            chatBox.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-cyan-600/20 border border-cyan-500/30 p-3 rounded-lg rounded-tr-none max-w-[85%] text-cyan-100 text-sm">
+                        ${q}
+                    </div>
+                </div>`;
+            
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Add Loading Indicator
+            const loaderId = 'loader-' + Date.now();
+            chatBox.innerHTML += `
+                <div id="${loaderId}" class="flex items-start">
+                    <div class="bg-slate-800 p-3 rounded-lg rounded-tl-none border border-slate-700">
+                        <div class="dot-flashing"></div>
+                    </div>
+                </div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const prompt = `You are a strategic business advisor for a shop owner in Liverpool (L14). 
+                The Plan: Unit 1 is "Hot & Sweet" (Paninis, Waffles). Unit 2 is "The Mega Hub" (Parcel Drop, Print/Scan, Vape Repair, Tech Repair, Keys, Car Fobs, Sneaker Laundry, Personalized Gifts).
+                Funding: Government Start Up Loan (£25k @ 6%) and Asset Finance.
+                Your Goal: Be concise, encouraging, and financially savvy. Use £ currency. Explain how to apply for loans or where to find suppliers.`;
+
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: q }] }],
+                        systemInstruction: { parts: [{ text: prompt }] }
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Remove loader
+                document.getElementById(loaderId).remove();
+
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+
+                const md = marked.parse(data.candidates[0].content.parts[0].text);
+                
+                // Add AI Message
+                chatBox.innerHTML += `
+                    <div class="flex items-start">
+                        <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-lg rounded-tl-none max-w-[90%] text-slate-300 text-sm shadow-lg">
+                            ${md}
+                        </div>
+                    </div>`;
+                
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+            } catch (e) {
+                document.getElementById(loaderId).innerHTML = "<span class='text-red-400 text-xs'>Error: Check API Key</span>";
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') askGemini();
+        }
+    </script>
+</body>
+</html>
